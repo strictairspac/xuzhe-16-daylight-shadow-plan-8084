@@ -3,12 +3,24 @@ import type { State } from './types'
 
 const key = meta.slug + ':workspace:v1'
 
+function cleanArray<T>(value: unknown): T[] {
+  return Array.isArray(value) ? value as T[] : []
+}
+
 export function readState(): State | undefined {
   try {
     const data = JSON.parse(localStorage.getItem(key) ?? 'null')
     if (!data || !Array.isArray(data.items) || !Array.isArray(data.runs) || !Array.isArray(data.handoffs)) return
     if (!['operator', 'reviewer', 'reader'].includes(data.role)) return
-    return data
+    return {
+      items: data.items,
+      runs: data.runs,
+      handoffs: data.handoffs,
+      role: data.role,
+      drafts: cleanArray(data.drafts),
+      readings: cleanArray(data.readings),
+      conflicts: cleanArray(data.conflicts),
+    }
   } catch {
     return undefined
   }

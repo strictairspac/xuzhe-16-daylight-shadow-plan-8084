@@ -72,3 +72,6 @@ html[data-dark=true] {
   --inverse: oklch(.23 .04 var(--hue));
   color-scheme: dark;
 }
+.feedback.success { color: var(--good); }
+.file-button { display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+input[type=radio] { width: auto; min-height: 0; accent-color: var(--accent); }
